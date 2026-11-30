@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="t d">
+<title id="t">Pruebas superadas por categoría en E3</title>
+<desc id="d">Cada categoría tiene todas sus pruebas superadas.</desc>
+<rect width="800" height="340" fill="#ffffff"/>
+<text x="20" y="29" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Pruebas superadas por categoría en E3</text>
+<text x="20" y="73" font-family="sans-serif" font-size="15" fill="#111111">axe · 224/224</text>
+<rect x="290" y="55" width="400" height="22" fill="#153c67"/>
+<text x="700" y="72" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">224</text>
+<text x="20" y="115" font-family="sans-serif" font-size="15" fill="#111111">responsive · 104/104</text>
+<rect x="290" y="97" width="186" height="22" fill="#153c67"/>
+<text x="486" y="114" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">104</text>
+<text x="20" y="157" font-family="sans-serif" font-size="15" fill="#111111">navegación · 7/7</text>
+<rect x="290" y="139" width="12" height="22" fill="#153c67"/>
+<text x="312" y="156" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">7</text>
+<text x="20" y="199" font-family="sans-serif" font-size="15" fill="#111111">teclado y temas · 7/7</text>
+<rect x="290" y="181" width="12" height="22" fill="#153c67"/>
+<text x="312" y="198" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">7</text>
+<text x="20" y="241" font-family="sans-serif" font-size="15" fill="#111111">foco · 4/4</text>
+<rect x="290" y="223" width="7" height="22" fill="#153c67"/>
+<text x="307" y="240" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">4</text>
+<text x="20" y="283" font-family="sans-serif" font-size="15" fill="#111111">infraestructura · 6/6</text>
+<rect x="290" y="265" width="11" height="22" fill="#153c67"/>
+<text x="311" y="282" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">6</text>
+</svg>

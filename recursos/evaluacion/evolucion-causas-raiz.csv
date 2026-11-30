@@ -1,0 +1,6 @@
+id,problema,e0,e1,e2,e3,estado
+A11Y-001,Identidad: nombre accesible no incluye texto visible,89,89,0,0,NO REPRODUCIDA EN E3
+A11Y-002,Paginación: aria-label prohibido en span,8,0,0,0,NO REPRODUCIDA EN E3
+A11Y-003,Contraste en navegación de ajustes,8,8,0,0,NO REPRODUCIDA EN E3
+A11Y-004,Desbordamiento global del acceso a 320 px,2,2,0,0,NO REPRODUCIDA EN E3
+TEST-001,Selector ambiguo Grupo en Aules,8,8,8,0,CORRECCIÓN DEL INSTRUMENTO VALIDADA

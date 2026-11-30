@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" role="img" aria-labelledby="t d">
+<title id="t">Comprobaciones incompletas por regla</title>
+<desc id="d">Contraste y ARIA son categorías separadas, no infracciones confirmadas.</desc>
+<rect width="800" height="424" fill="#ffffff"/>
+<text x="20" y="29" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Comprobaciones incompletas por regla</text>
+<text x="20" y="73" font-family="sans-serif" font-size="15" fill="#111111">E0 · contraste</text>
+<rect x="290" y="55" width="272" height="22" fill="#153c67"/>
+<text x="572" y="72" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">132</text>
+<text x="20" y="115" font-family="sans-serif" font-size="15" fill="#111111">E0 · ARIA</text>
+<rect x="290" y="97" width="52" height="22" fill="#153c67"/>
+<text x="352" y="114" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">25</text>
+<text x="20" y="157" font-family="sans-serif" font-size="15" fill="#111111">E1 · contraste</text>
+<rect x="290" y="139" width="396" height="22" fill="#153c67"/>
+<text x="696" y="156" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">192</text>
+<text x="20" y="199" font-family="sans-serif" font-size="15" fill="#111111">E1 · ARIA</text>
+<rect x="290" y="181" width="68" height="22" fill="#153c67"/>
+<text x="368" y="198" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">33</text>
+<text x="20" y="241" font-family="sans-serif" font-size="15" fill="#111111">E2 · contraste</text>
+<rect x="290" y="223" width="400" height="22" fill="#153c67"/>
+<text x="700" y="240" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">194</text>
+<text x="20" y="283" font-family="sans-serif" font-size="15" fill="#111111">E2 · ARIA</text>
+<rect x="290" y="265" width="0" height="22" fill="#153c67"/>
+<text x="300" y="282" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="325" font-family="sans-serif" font-size="15" fill="#111111">E3 · contraste</text>
+<rect x="290" y="307" width="400" height="22" fill="#153c67"/>
+<text x="700" y="324" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">194</text>
+<text x="20" y="367" font-family="sans-serif" font-size="15" fill="#111111">E3 · ARIA</text>
+<rect x="290" y="349" width="0" height="22" fill="#153c67"/>
+<text x="300" y="366" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+</svg>

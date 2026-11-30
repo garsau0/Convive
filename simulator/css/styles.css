@@ -1,0 +1,652 @@
+/* Simulador del mando. Tokens de docs/design.md (v0.2, objetivo WCAG 2.2 AAA: texto a 7:1).
+   Sin animaciones ni transiciones. */
+
+/* Atkinson Hyperlegible (Braille Institute, licencia OFL 1.1: assets/fonts/OFL.txt), pensada para baja
+   visión. Incluida en el proyecto (no se descarga de internet), solo la parte latina: cubre el
+   español entero (á, é, í, ó, ú, ñ, ü, ¿, ¡). */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+}
+
+/* Tema claro y oscuro (design.md §2.1): cada color, light-dark(claro, oscuro). Cuál se usa lo decide
+   color-scheme: por defecto el del sistema; "Claro" u "Oscuro" en los controles lo fijan
+   (data-theme en <html>). Sin tema de alto contraste (D23). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#F6F4EF, #121519); /* bg · dark-bg */
+  --surface: light-dark(#FFFFFF, #1C2128); /* surface · dark-surface */
+  --text: light-dark(#1F2933, #F2F4F7); /* text · dark-text */
+  --text-muted: light-dark(#3A434C, #C5CDD6); /* text-muted · dark-text-muted */
+  --border: light-dark(#5F6B76, #8B96A3); /* border · dark-border */
+  --edge: light-dark(#1F2933, #E6EAF0); /* mando-edge · dark-edge */
+  --focus: light-dark(#0B57D0, #8AB4F8); /* focus · dark-focus */
+  --link: light-dark(#1D4E89, #9CC3FF); /* primary · dark-link */
+  --soft-help: light-dark(#E3ECF7, #172A40); /* soft-help · dark-soft-help */
+  --soft-ok: light-dark(#E2F0E9, #16301F); /* soft-ok · dark-soft-ok */
+  --light-on: light-dark(#235640, #7FD99A); /* secondary · dark-light-on: luz del botón de zona */
+  --gap: 16px;
+  --margin: 24px;
+  --radius: 16px;
+  --scale: 1;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Los pictogramas de ARASAAC y el relieve tienen el trazo negro: siempre sobre blanco, en los dos
+   temas (por eso #FFFFFF y no var(--surface) en .pict, .tactile y .help-adult-img). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* 20 px de base (nunca menos), multiplicado por `text_scale` del perfil. */
+  font-size: calc(20px * var(--scale));
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5; /* 1.4.8 (AAA) */
+}
+
+main,
+.sim-header,
+.sim-footer {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+h1 {
+  font-size: 1.6rem; /* 32 px */
+  margin: var(--gap) 0 8px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+/* Entre párrafos, 1,5 veces el interlineado (1.4.8, AAA): 1,5em de línea + 0,75em de margen. */
+p {
+  margin: 0 0 0.75em;
+}
+
+img {
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Foco siempre visible: 4 px, separado del elemento. */
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 16px;
+  border: 2px solid var(--edge);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* ---- Lo que es del simulador (no del mando real) va con borde discontinuo ---- */
+
+.sim-header {
+  padding-top: 12px;
+}
+
+.sim-header p {
+  font-size: 1rem;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+
+.sim-badge {
+  display: inline-block;
+  background: var(--text);
+  color: var(--surface);
+  border-radius: 6px;
+  padding: 0 8px;
+  margin-right: 4px;
+}
+
+.sim-note {
+  color: var(--text-muted);
+}
+
+.sim-panel {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--gap);
+  margin: var(--gap) 0;
+}
+
+.sim-footer {
+  font-size: 1rem;
+  color: var(--text-muted);
+  padding-bottom: var(--margin);
+}
+
+/* Enlaces en `primary` (7,6:1 sobre `bg`). El azul de foco no llega a 7:1 como texto. */
+.sim-footer a {
+  color: var(--link);
+}
+
+/* ---- El mando ---- */
+
+.device {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  /* Espacio fijo entre filas para la etiqueta "¿Quieres pedir ayuda?": aparece sin mover nada. */
+  row-gap: 32px;
+  margin: var(--gap) 0;
+}
+
+@media (orientation: landscape) and (min-width: 720px) {
+  main {
+    max-width: 840px;
+  }
+
+  .device {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mando-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  width: 100%;
+  min-height: 96px;
+  padding: 12px var(--gap);
+  border: 4px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Pulsado: no solo cambia el color, también el borde. */
+.mando-btn:active {
+  border-width: 8px;
+  padding: 8px 12px;
+}
+
+/* "Necesito ayuda" se distingue además por un borde doble. */
+.mando-btn[data-id="help"] {
+  border-style: double;
+  border-width: 8px;
+  padding: 8px 12px;
+}
+
+/* Después de "Mal": una etiqueta "¿Quieres pedir ayuda?" encima de "Necesito ayuda" (fija, sin
+   parpadear). No es un anillo: así no se confunde con el foco del teclado, que no se mueve. */
+.mando-btn {
+  position: relative;
+}
+
+.suggest-tag {
+  display: none;
+  position: absolute;
+  top: -24px;
+  right: 16px;
+  padding: 2px 12px;
+  border: 2px solid var(--edge);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #1F2933;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mando-btn.is-suggested .suggest-tag {
+  display: block;
+}
+
+
+.pict {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: #FFFFFF;
+  color: #1F2933;
+  border-radius: 12px;
+}
+
+.pict img {
+  width: 64px;
+  height: 64px;
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* El texto de los 4 botones, siempre negro sobre una pastilla blanca (14,8:1), como el pictograma y
+   el relieve: mismo color de texto en todos, sin tocar los colores de los botones. */
+.btn-label {
+  align-self: flex-start;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #1F2933;
+  font-size: 1.2rem; /* 24 px */
+  font-weight: 700;
+}
+
+/* Relieve: puntos o anillo sobre una pastilla blanca, como el símbolo táctil del botón. */
+.tactile {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  background: #FFFFFF;
+  color: #1F2933;
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+
+.tactile-svg {
+  display: block;
+}
+
+.demo-code {
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+}
+
+/* ---- Estado y petición de ayuda ---- */
+
+.status {
+  font-size: 1.2rem;
+  font-weight: 700;
+  min-height: 1.5em;
+  margin: var(--gap) 0;
+}
+
+.status:empty {
+  margin: 0;
+  min-height: 0;
+}
+
+/* Mientras se ve la tarjeta de la petición, el estado ya está en ella: la región solo la oye el
+   lector de pantalla (así no sale repetido en pantalla). */
+.status.is-in-card {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.help-card {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  background: var(--soft-help);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+  padding: var(--gap);
+  margin: var(--gap) 0;
+}
+
+.help-card.is-done {
+  background: var(--soft-ok);
+}
+
+.help-adult-img {
+  background: #FFFFFF;
+  color: #1F2933;
+  border-radius: 12px;
+}
+
+.help-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ---- Botones normales ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 8px 20px;
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #1D4E89;
+  color: #FFFFFF;
+}
+
+.btn-neutral {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.btn img {
+  width: 48px;
+  height: 48px;
+}
+
+/* ---- Emparejar ---- */
+
+#pair-form {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+}
+
+#pair-form label {
+  font-weight: 700;
+}
+
+#pair-code {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.6rem;
+  letter-spacing: 0.3em;
+  min-height: 72px;
+  padding: 8px 12px;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field-error {
+  font-weight: 700;
+  border-left: 6px solid var(--edge);
+  padding-left: 8px;
+}
+
+/* ---- Lo que nota el alumno ---- */
+
+.feedback-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada línea: "Nombre: valor" (se lee entera). */
+.feedback-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fb-name {
+  font-weight: 700;
+  min-width: 7.5em;
+}
+
+.swatch {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--edge);
+}
+
+.vibration {
+  display: inline-flex;
+  color: var(--text);
+}
+
+.feedback .tactile {
+  border: 2px solid var(--border);
+}
+
+/* ---- Controles del simulador ---- */
+
+.sim-controls summary {
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 56px; /* lo que no es botón principal: 56 × 56 como mínimo (design.md §2.3) */
+  display: flex;
+  align-items: center;
+}
+
+.sim-controls-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Toda la etiqueta es zona de pulsación (≥ 56 px de alto), no solo la casilla. */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 56px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  margin: 0;
+}
+
+code {
+  word-break: break-all;
+}
+
+/* Sin movimiento en ningún caso, y menos si el sistema lo pide. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Perfil de accesibilidad (controles del simulador) ---- */
+
+.profile,
+.profile-scale {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px var(--gap) var(--gap);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+}
+
+.profile legend,
+.profile-scale legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.profile .btn {
+  justify-self: start;
+}
+
+/* ---- Botón de zona (zona.html) ---- */
+
+.zone-device {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: var(--gap) 0;
+  padding: var(--gap);
+  background: var(--surface);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+/* Grande, como un pulsador de pared: fácil de encontrar y de pulsar (también desde una silla). */
+.zone-btn {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(100%, 280px);
+  min-height: 220px;
+  padding: var(--gap);
+  border: 8px double var(--edge); /* mando-edge */
+  border-radius: 50%;
+  background: #1D4E89; /* mando-help: 8,4:1 con blanco */
+  color: #FFFFFF;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  aspect-ratio: 1;
+  align-content: center;
+}
+
+.zone-btn:not([aria-disabled="true"]):active {
+  border-width: 12px;
+}
+
+.zone-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.zone-btn-label {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.zone-hint {
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+/* Luz de confirmación: nunca sola, siempre con el texto de al lado. */
+.zone-light-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.zone-light {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--edge);
+  background: var(--surface);
+}
+
+.zone-light.is-on {
+  background: var(--light-on); /* secondary (8,5:1) o dark-light-on en oscuro */
+}
+
+.zone-light-row .status {
+  margin: 0;
+}
+
+.zone-picker {
+  display: grid;
+  gap: 8px;
+  margin-block-end: var(--gap);
+}
+
+.field-label {
+  font-weight: 700;
+}
+
+.field-select {
+  font: inherit;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ---- AAA: tamaño de los enlaces sueltos y ancho de las líneas ---- */
+
+/* 2.5.5 (AAA): un enlace que no va dentro de una frase mide 44 px de alto como mínimo. */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 700;
+}
+
+/* 1.4.8 (AAA): líneas de 80 caracteres como máximo. 60ch da unos 70 caracteres de texto real. */
+p,
+dd,
+li,
+legend,
+label {
+  max-width: 60ch;
+}
+
+/* Solo para el lector de pantalla (no se ve, pero se lee). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

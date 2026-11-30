@@ -1,0 +1,9 @@
+id,perfil,resolucion,tema,resultado_e2,resultado_e3,locator,viewport,documento,diferencia,interpretacion
+e0223b006feb3d306446-e775b7fc4b1e04316f23:chromium,docente,1920×1080,claro,failed,passed,visibilidad superada antes de medición,1920,1920,0,comprobación R1 completada y superada
+e0223b006feb3d306446-2289229d69f64dc6c26f:chromium,docente,1920×1080,oscuro,failed,passed,visibilidad superada antes de medición,1920,1920,0,comprobación R1 completada y superada
+e0223b006feb3d306446-6cbe77c3f3e31c77ec52:chromium,docente,1366×768,claro,failed,passed,visibilidad superada antes de medición,1366,1366,0,comprobación R1 completada y superada
+e0223b006feb3d306446-22fa9f118b35993780eb:chromium,docente,1366×768,oscuro,failed,passed,visibilidad superada antes de medición,1366,1366,0,comprobación R1 completada y superada
+e0223b006feb3d306446-3f7d63a73b91d6a66fac:chromium,docente,390×844,claro,failed,passed,visibilidad superada antes de medición,390,390,0,comprobación R1 completada y superada
+e0223b006feb3d306446-57a6657416786684121d:chromium,docente,390×844,oscuro,failed,passed,visibilidad superada antes de medición,390,390,0,comprobación R1 completada y superada
+e0223b006feb3d306446-f17c1ca813a44610c2d8:chromium,docente,320×800,claro,failed,passed,visibilidad superada antes de medición,320,320,0,comprobación R1 completada y superada
+e0223b006feb3d306446-9cec514ae77030f54fba:chromium,docente,320×800,oscuro,failed,passed,visibilidad superada antes de medición,320,320,0,comprobación R1 completada y superada

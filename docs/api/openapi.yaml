@@ -1,0 +1,921 @@
+openapi: 3.1.0
+info:
+  title: API de dispositivos y de demostración de Convive
+  version: 0.3.0
+  description: |
+    Contratos de Laravel: pulsera y botón con clave bajo `/api/v1`; catálogo y botón público
+    de demostración bajo `/mando`. La web profesional usa Blade y Livewire. Aules
+    consulta datos locales y no es parte de esta API. No existe una ruta pública de agenda.
+    Los recursos se envuelven en `data`; las fechas de los recursos usan la zona horaria
+    escolar configurada. Las rutas con token limitan a 120 peticiones por minuto por token.
+    Los ejemplos de respuesta son sintéticos.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Laravel según la instalación local
+security:
+  - deviceToken: []
+tags:
+  - name: Dispositivo
+    description: Emparejar y desemparejar la pulsera del alumno (sin contraseñas)
+  - name: Alumno
+    description: Datos del alumno y zonas
+  - name: Cómo estoy
+    description: Check-in emocional elegido por el propio alumno
+  - name: Pedir ayuda
+    description: Peticiones de ayuda y su estado
+  - name: Sistema
+    description: Comprobación de conexión
+  - name: Botón de zona
+    description: Botón fijo en una zona del centro para que cualquiera avise de forma anónima (testigos)
+
+paths:
+  /health:
+    get:
+      tags: [Sistema]
+      summary: Comprobar conexión
+      description: La app lo usa para saber si hay conexión y mostrar el aviso "Sin conexión" si no la hay.
+      operationId: health
+      security: []
+      responses:
+        '200':
+          description: El servidor responde
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+
+  /devices/pair:
+    post:
+      tags: [Dispositivo]
+      summary: Emparejar la pulsera con un alumno
+      description: |
+        El código de seis cifras se cambia por un token Sanctum. Caduca a los siete días.
+        Normalmente se consume al usarlo; el modo demo admite registros marcados como reutilizables
+        si se habilita esa opción. Límite de 5 peticiones por minuto por IP.
+      operationId: pairDevice
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PairRequest'
+            example:
+              pairing_code: '000000'
+              device_name: Simulador de ejemplo
+      responses:
+        '201':
+          description: Emparejada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/PairResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /devices/current:
+    delete:
+      tags: [Dispositivo]
+      summary: Desemparejar esta pulsera
+      operationId: unpairDevice
+      responses:
+        '204':
+          description: Token revocado
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /me:
+    get:
+      tags: [Alumno]
+      summary: Datos del alumno, su perfil de accesibilidad y sus personas de confianza
+      operationId: getMe
+      responses:
+        '200':
+          description: Alumno emparejado con esta pulsera
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Student'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /zones:
+    get:
+      tags: [Alumno]
+      summary: Zonas del centro (nombres y pictogramas para la pantalla de espera)
+      operationId: listZones
+      responses:
+        '200':
+          description: Zonas
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Zone'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /zones/{code}:
+    get:
+      tags: [Alumno]
+      summary: Zona por código (después de escanear el QR/NaviLens de la zona)
+      operationId: getZone
+      parameters:
+        - $ref: '#/components/parameters/ZoneCode'
+      responses:
+        '200':
+          description: Zona
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Zone'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /check-ins:
+    post:
+      tags: [Cómo estoy]
+      summary: Registrar cómo está el alumno
+      operationId: createCheckIn
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInCreate'
+            example:
+              emotion: sad
+              moment: after_break
+              zone_code: patio-pista
+      responses:
+        '201':
+          description: Guardado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CheckIn'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /help-requests:
+    post:
+      tags: [Pedir ayuda]
+      summary: Pedir ayuda
+      description: |
+        Si el alumno ya tiene una petición abierta (`sent`, `seen` u `on_the_way`), NO se crea otra:
+        se devuelve la abierta con `200`; si el nuevo nivel es más alto se sube, y si llega
+        `zone_code` se actualiza la zona. El simulador no ofrece un selector de zona para la pulsera.
+      operationId: createHelpRequest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HelpRequestCreate'
+            example:
+              level: scared
+              zone_code: patio-pista
+              target_adult_id: 3
+      responses:
+        '201':
+          description: Petición creada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/HelpRequest'
+        '200':
+          description: Ya había una petición abierta; se devuelve (con el nivel actualizado)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/HelpRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /help-requests/active:
+    get:
+      tags: [Pedir ayuda]
+      summary: Petición abierta del alumno (si la hay)
+      description: La app lo llama al abrirse, para volver a la pantalla de espera si había una petición abierta.
+      operationId: getActiveHelpRequest
+      responses:
+        '200':
+          description: La petición abierta, o `data` a `null` si no hay
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    oneOf:
+                      - $ref: '#/components/schemas/HelpRequest'
+                      - type: 'null'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /help-requests/{id}:
+    get:
+      tags: [Pedir ayuda]
+      summary: Estado de una petición
+      description: |
+        La app lo consulta cada 3 segundos mientras la petición está abierta, para pasar de
+        "Enviado" a "Ana lo ha visto" y a "Ana viene".
+      operationId: getHelpRequest
+      parameters:
+        - $ref: '#/components/parameters/HelpRequestId'
+      responses:
+        '200':
+          description: Petición
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/HelpRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /help-requests/{id}/cancel:
+    post:
+      tags: [Pedir ayuda]
+      summary: '"Ya estoy bien": el alumno cancela su petición'
+      operationId: cancelHelpRequest
+      parameters:
+        - $ref: '#/components/parameters/HelpRequestId'
+      responses:
+        '200':
+          description: Petición cancelada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/HelpRequest'
+        '401':
+          $ref: '#/components/responses/Unauthenticated'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: La petición ya estaba resuelta o cancelada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /zone-alerts:
+    post:
+      tags: [Botón de zona]
+      summary: Aviso anónimo desde el botón de una zona
+      description: |
+        Vía original con clave por zona (`X-Zone-Key`). La clave identifica la zona, no al emisor.
+        El aviso aparece en el tablero. No se acredita hardware instalado ni notificación externa.
+        Agrupa avisos pendientes o en camino de la misma zona con última pulsación hace como
+        máximo 120 segundos. Suma `presses` y actualiza `last_pressed_at` con `200`.
+        Límite de 30 peticiones por minuto por `zone_code`.
+      operationId: createZoneAlert
+      security:
+        - zoneKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneAlertCreate'
+            example:
+              zone_code: patio-pista-trasera
+      responses:
+        '201':
+          description: Aviso creado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ZoneAlert'
+        '200':
+          description: Ya había un aviso reciente en esa zona; se suma la pulsación
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/ZoneAlert'
+        '401':
+          description: Falta la clave de la zona o no es válida para esa zona
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /mando/zone-alerts:
+    servers:
+      - url: http://localhost:8000
+        description: Origen Laravel
+      - url: http://localhost:5174
+        description: Proxy Node conectado a Laravel
+    get:
+      tags: [Botón de zona]
+      summary: Consultar catálogo del pulsador de demostración
+      description: Catálogo de zonas configuradas, ordenado por nombre. Requiere la demo habilitada.
+      operationId: listDemoZones
+      security: []
+      responses:
+        '200':
+          description: Catálogo sin claves ni datos del emisor
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [code, name]
+                      properties:
+                        code:
+                          type: string
+                        name:
+                          type: string
+        '404':
+          description: Modo de demostración desactivado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: [Botón de zona]
+      summary: Crear o agrupar un aviso de demostración
+      description: |
+        Habilitado por defecto; se desactiva con `DEMO_ZONE_ALERTS_ENABLED=false`.
+        Sin sesión, token ni clave de zona. Cualquier cliente que alcance la ruta puede generar
+        avisos. La cabecera distingue el flujo de demo y fuerza preflight en peticiones web entre
+        orígenes; no autentica al emisor. Límite de 10 peticiones por minuto por IP efectiva.
+        Agrupa avisos abiertos de la misma zona con última pulsación hace como máximo 120 segundos.
+        Envía `Accept: application/json` para recibir errores JSON. La validación del cuerpo puede
+        preceder a las comprobaciones de la bandera y la cabecera.
+      operationId: createDemoZoneAlert
+      security: []
+      parameters:
+        - name: X-Convive-Demo
+          in: header
+          required: true
+          schema:
+            type: string
+            const: zone-alert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ZoneAlertCreate'
+      responses:
+        '200':
+          description: Pulsación sumada a un aviso abierto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneAlertResponse'
+        '201':
+          description: Aviso nuevo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZoneAlertResponse'
+        '403':
+          description: Cuerpo no JSON o cabecera de demostración ausente o incorrecta, tras validar el cuerpo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Modo de demostración desactivado o zona inexistente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+components:
+  securitySchemes:
+    deviceToken:
+      type: http
+      scheme: bearer
+      description: Token Sanctum de alumno con habilidad `student`, obtenido en `POST /devices/pair`.
+    zoneKey:
+      type: apiKey
+      in: header
+      name: X-Zone-Key
+      description: |
+        Clave configurada para la zona. Identifica la zona, nunca a una persona.
+
+  parameters:
+    ZoneCode:
+      name: code
+      in: path
+      required: true
+      description: Código de la zona, p. ej. `patio-pista`
+      schema:
+        type: string
+        pattern: '^[a-z0-9-]+$'
+    HelpRequestId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+
+  responses:
+    Unauthenticated:
+      description: Falta el token o no es válido. La app vuelve a la pantalla de emparejar.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: Unauthenticated.
+    NotFound:
+      description: No existe
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    TooManyRequests:
+      description: Demasiados intentos. Esperar un minuto.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ValidationError:
+      description: Datos no válidos (formato estándar de Laravel)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
+          example:
+            message: The emotion field is required.
+            errors:
+              emotion:
+                - The emotion field is required.
+
+  schemas:
+    Emotion:
+      type: string
+      description: |
+        good = Bien · okay = Regular · bad = Mal (botón del mando) · sad = Triste ·
+        angry = Me he enfadado · scared = Tengo miedo · dont_know = No lo sé
+      enum: [good, okay, bad, sad, angry, scared, dont_know]
+
+    Moment:
+      type: string
+      description: arrival = al llegar · after_break = después del recreo · other = otro momento
+      enum: [arrival, after_break, other]
+
+    HelpLevel:
+      type: string
+      description: |
+        uncomfortable = "No estoy a gusto" · scared = "Tengo miedo" · urgent = "Necesito ayuda ya"
+      enum: [uncomfortable, scared, urgent]
+
+    HelpStatus:
+      type: string
+      description: |
+        sent = enviado · seen = una persona adulta lo ha visto · on_the_way = alguien va ·
+        resolved = resuelto · cancelled = el alumno dijo "ya estoy bien"
+      enum: [sent, seen, on_the_way, resolved, cancelled]
+
+    ZoneType:
+      type: string
+      enum: [playground, corridor, toilet, canteen, classroom, entrance, other]
+
+    AccessibilityProfile:
+      type: object
+      description: Perfil almacenado del alumno. El simulador incorpora preferencias locales y no implementa todos estos campos.
+      required: [communication_mode, read_aloud, text_scale, high_contrast, reduce_motion, sounds, vibration, ask_who]
+      properties:
+        communication_mode:
+          type: string
+          description: pictograms_text = pictograma + texto corto · text_only = solo texto
+          enum: [pictograms_text, text_only]
+        read_aloud:
+          type: boolean
+          description: Preferencia de lectura en voz alta
+        text_scale:
+          type: number
+          minimum: 1
+          maximum: 2
+          description: Multiplicador del tamaño de letra (además del ajuste del sistema)
+        high_contrast:
+          type: boolean
+        reduce_motion:
+          type: boolean
+          description: Sin animaciones ni transiciones
+        sounds:
+          type: boolean
+        vibration:
+          type: boolean
+        ask_who:
+          type: boolean
+          description: Preferencia de preguntar a quién avisar; el simulador no muestra esa pregunta.
+      example:
+        communication_mode: pictograms_text
+        read_aloud: true
+        text_scale: 1.3
+        high_contrast: false
+        reduce_motion: true
+        sounds: false
+        vibration: true
+        ask_who: false
+
+    Adult:
+      type: object
+      description: Persona adulta del centro (persona de confianza o quien responde)
+      required: [id, name, role_label]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: Nombre de pila, como lo conoce el alumno
+        role_label:
+          type: [string, 'null']
+          description: Texto corto para el alumno, p. ej. "Tu tutora"
+        photo_url:
+          type: [string, 'null']
+          format: uri
+        pictogram_url:
+          type: [string, 'null']
+          format: uri
+      example:
+        id: 3
+        name: Ana
+        role_label: Tu tutora
+        photo_url: null
+        pictogram_url: https://static.arasaac.org/pictograms/2456/2456_500.png
+
+    Student:
+      type: object
+      required: [id, display_name, group, accessibility_profile, trusted_adults]
+      properties:
+        id:
+          type: integer
+        display_name:
+          type: string
+        group:
+          type: string
+          description: Grupo, p. ej. "1º B"
+        avatar_url:
+          type: [string, 'null']
+          format: uri
+        accessibility_profile:
+          $ref: '#/components/schemas/AccessibilityProfile'
+        trusted_adults:
+          type: array
+          description: En el orden que eligió el alumno. La primera es su persona de confianza principal
+          items:
+            $ref: '#/components/schemas/Adult'
+      example:
+        id: 7
+        display_name: Lucas
+        group: 1º B
+        avatar_url: null
+        accessibility_profile:
+          communication_mode: pictograms_text
+          read_aloud: true
+          text_scale: 1.3
+          high_contrast: false
+          reduce_motion: true
+          sounds: false
+          vibration: true
+          ask_who: false
+        trusted_adults:
+          - id: 3
+            name: Ana
+            role_label: Tu tutora
+            photo_url: null
+            pictogram_url: https://static.arasaac.org/pictograms/2456/2456_500.png
+          - id: 5
+            name: Pedro
+            role_label: Tu profe de PT
+            photo_url: null
+            pictogram_url: https://static.arasaac.org/pictograms/6556/6556_500.png
+
+    PairRequest:
+      type: object
+      required: [pairing_code, device_name]
+      properties:
+        pairing_code:
+          type: string
+          description: Código de emparejamiento de seis cifras
+          pattern: '^[0-9]{6}$'
+        device_name:
+          type: string
+          maxLength: 100
+
+    PairResponse:
+      type: object
+      required: [token, student]
+      properties:
+        token:
+          type: string
+          description: La pulsera lo guarda en el dispositivo; el simulador, en localStorage
+          examples:
+            - TOKEN_DE_EJEMPLO_NO_VALIDO
+        student:
+          $ref: '#/components/schemas/Student'
+
+    Zone:
+      type: object
+      required: [code, name, type]
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+          description: "Nombre corto, p. ej. Patio: pista"
+        type:
+          $ref: '#/components/schemas/ZoneType'
+        pictogram_url:
+          type: [string, 'null']
+          format: uri
+        nearest_help:
+          type: [string, 'null']
+          description: Frase corta sobre el adulto o la zona segura más cercana
+      example:
+        code: patio-pista
+        name: 'Patio: pista'
+        type: playground
+        pictogram_url: https://static.arasaac.org/pictograms/6204/6204_500.png
+        nearest_help: Conserjería está al lado de la puerta azul.
+
+    CheckInCreate:
+      type: object
+      required: [emotion, moment]
+      properties:
+        emotion:
+          $ref: '#/components/schemas/Emotion'
+        moment:
+          $ref: '#/components/schemas/Moment'
+        zone_code:
+          type: [string, 'null']
+          description: Código de una zona existente, si se aporta
+
+    CheckIn:
+      allOf:
+        - $ref: '#/components/schemas/CheckInCreate'
+        - type: object
+          required: [id, created_at]
+          properties:
+            id:
+              type: integer
+            created_at:
+              type: string
+              format: date-time
+      example:
+        id: 128
+        emotion: sad
+        moment: after_break
+        zone_code: patio-pista
+        created_at: '2026-11-30T11:35:10+01:00'
+
+    HelpRequestCreate:
+      type: object
+      required: [level]
+      properties:
+        level:
+          $ref: '#/components/schemas/HelpLevel'
+        zone_code:
+          type: [string, 'null']
+          description: |
+            Código de una zona existente. Para una petición nueva, si no se aporta, se usa
+            la zona de la franja actual del horario del alumno si existe.
+        target_adult_id:
+          type: [integer, 'null']
+          description: |
+            ID de una persona de confianza vinculada al alumno. El simulador propone la primera
+            disponible. Null significa que no se designa destinatario.
+        source:
+          type: string
+          enum: [app, button]
+          default: app
+          description: El simulador de la pulsera envía `button`.
+
+    HelpRequest:
+      type: object
+      required: [id, level, status, created_at]
+      properties:
+        id:
+          type: integer
+        level:
+          $ref: '#/components/schemas/HelpLevel'
+        status:
+          $ref: '#/components/schemas/HelpStatus'
+        zone:
+          oneOf:
+            - $ref: '#/components/schemas/Zone'
+            - type: 'null'
+        target_adult:
+          description: A quién quería avisar el alumno (null = a cualquier profe)
+          oneOf:
+            - $ref: '#/components/schemas/Adult'
+            - type: 'null'
+        responder:
+          description: Quién ha pulsado "Voy yo". La app muestra "<name> viene"
+          oneOf:
+            - $ref: '#/components/schemas/Adult'
+            - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+        seen_at:
+          type: [string, 'null']
+          format: date-time
+        on_the_way_at:
+          type: [string, 'null']
+          format: date-time
+        resolved_at:
+          type: [string, 'null']
+          format: date-time
+        cancelled_at:
+          type: [string, 'null']
+          format: date-time
+      example:
+        id: 41
+        level: scared
+        status: on_the_way
+        zone:
+          code: patio-pista
+          name: 'Patio: pista'
+          type: playground
+          pictogram_url: https://static.arasaac.org/pictograms/6204/6204_500.png
+          nearest_help: Conserjería está al lado de la puerta azul.
+        target_adult:
+          id: 3
+          name: Ana
+          role_label: Tu tutora
+          photo_url: null
+          pictogram_url: null
+        responder:
+          id: 3
+          name: Ana
+          role_label: Tu tutora
+          photo_url: null
+          pictogram_url: null
+        created_at: '2026-11-30T11:12:03+01:00'
+        seen_at: '2026-11-30T11:12:20+01:00'
+        on_the_way_at: '2026-11-30T11:12:31+01:00'
+        resolved_at: null
+        cancelled_at: null
+
+    ZoneAlertCreate:
+      type: object
+      required: [zone_code]
+      properties:
+        zone_code:
+          type: string
+          pattern: '^[a-z0-9-]+$'
+          description: Código de una zona existente
+
+    ZoneAlertResponse:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/ZoneAlert'
+
+    ZoneAlert:
+      type: object
+      description: Aviso de un botón de zona. Sin ningún dato de quién lo ha pulsado.
+      required: [id, zone, presses, created_at, last_pressed_at]
+      properties:
+        id:
+          type: integer
+        zone:
+          $ref: '#/components/schemas/Zone'
+        presses:
+          type: integer
+          minimum: 1
+          description: Veces que se ha pulsado mientras el aviso estaba agrupado
+        created_at:
+          type: string
+          format: date-time
+        last_pressed_at:
+          type: string
+          format: date-time
+      example:
+        id: 12
+        zone:
+          code: patio-pista-trasera
+          name: 'Patio: pista trasera'
+          type: playground
+          pictogram_url: https://static.arasaac.org/pictograms/6204/6204_500.png
+          nearest_help: La profe de guardia está junto a la fuente.
+        presses: 2
+        created_at: '2026-11-30T11:14:02+01:00'
+        last_pressed_at: '2026-11-30T11:14:40+01:00'
+
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+
+    ValidationError:
+      type: object
+      required: [message, errors]
+      properties:
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string

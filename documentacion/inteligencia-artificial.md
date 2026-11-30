@@ -1,0 +1,19 @@
+# Inteligencia artificial
+
+## Dictado local
+
+`backend/resources/views/components/local-dictation.blade.php` captura audio mediante `getUserMedia` y `MediaRecorder`, con permiso y contexto seguro; exige también `AudioContext` y `OfflineAudioContext`. Cada fragmento dura como máximo 30 segundos, con aviso cercano al final; se puede continuar con otro. Se decodifica y convierte a mono de 16 kHz. `backend/resources/js/app.js` transfiere muestras a un Web Worker, que ejecuta `onnx-community/whisper-base` con `@huggingface/transformers`, WASM y cuantización `q8` (`backend/resources/js/dictation-worker.js`).
+
+El modelo se descarga inicialmente y se habilita la caché del navegador; su conservación depende del navegador. Los estados incluyen preparación, descarga, transcripción, resultado y error; hay recordatorios de espera. El texto se añade al campo, respetando su límite, y debe revisarse. Se detienen pistas del micrófono y se liberan recursos; la implementación no envía la grabación al servidor para transcribirla. El texto sí puede enviarse al guardar y, si se solicita expresamente interpretación, a un proveedor externo. El rendimiento, exactitud y compatibilidad varían; no hay tiempo de respuesta garantizado.
+
+## Interpretación externa
+
+`backend/app/Services/OpenRouter/IncidentInterpreter.php` usa OpenRouter solo con `OPENROUTER_ENABLED` y `CONVIVE_DEMO_MODE` activos, clave configurada y modelo `openrouter/free` o terminado en `:free`. La alternativa es registrar manualmente, no un resumen automático por reglas. El relato puede proceder de una incidencia o de un aviso de testigo revisado por coordinación.
+
+`IncidentNarrativeResolver` sustituye nombres reconocidos de alumnos visibles por referencias `ALUMNO_N`, incluyendo algunas variantes aproximadas. No es anonimización completa: pueden quedar nombres no reconocidos, terceros y otros datos. Envía el relato enmascarado y contexto con fecha, zonas, horarios y grupos de participantes; debe usarse exclusivamente con datos sintéticos de demostración. No se puede garantizar que no salga información personal si se introduce.
+
+**Flujo:** profesional escribe o dicta → Laravel prepara relato y contexto → OpenRouter devuelve campos sugeridos → Laravel valida estructura → profesional corrige, confirma y registra. En el recorrido manual se omite la llamada externa. Para una prueba sintética explícita, configura `OPENROUTER_ENABLED=true`, `CONVIVE_DEMO_MODE=true` y `OPENROUTER_API_KEY` de forma privada en `backend/.env`; puedes conservar `OPENROUTER_MODEL=openrouter/free` y la base de OpenRouter de la plantilla. Si hay caché de configuración, límpiala (`./vendor/bin/sail artisan config:clear` desde `backend/` para Sail). La primera descarga de Whisper y de recursos WASM es independiente de OpenRouter y requiere red; que el procesamiento de voz sea local no implica que Convive funcione por completo sin conexión.
+
+El proveedor recibe instrucciones y devuelve JSON con tipo, referencias, zona, referencia temporal, continuidad, descripción y dudas. Laravel valida tipos, longitudes y referencias permitidas; no verifica la verdad de los hechos. Plazos: conexión 10 segundos, total 45. Errores de conexión, autenticación, cuota, formato y servidor ofrecen continuación manual. La persona revisa propuestas, ambigüedades y estimaciones antes de guardar; la incidencia se persiste, no se ha comprobado una persistencia independiente de la respuesta completa del modelo. El texto libre puede contener información sensible.
+
+La IA puede inventar hechos, equivocarse o amplificar sesgos; no diagnostica ni decide. Las ocho reglas de [detección](reglas-de-deteccion.md) son deterministas e independientes de la IA generativa. El esquema `ai_summaries` por sí solo no demuestra un servicio de resúmenes operativo. Fuentes: `backend/app/Livewire/Incidents/Create.php`, `backend/app/Services/Incidents/IncidentNarrativeResolver.php`, `backend/config/services.php`.

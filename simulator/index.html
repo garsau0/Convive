@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+  <!-- Tema claro u oscuro según el sistema; así el navegador no oscurece la página por su cuenta -->
+  <meta name="color-scheme" content="light dark">
+  <!-- Tema guardado ("Claro" u "Oscuro"), antes de pintar: sin parpadeo al cargar -->
+  <script>
+    try { var t = localStorage.getItem('mando.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <meta name="robots" content="noindex">
+  <title>Pulsera</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="sim-header">
+    <p><strong class="sim-badge">Simulación</strong> En la vida real, esto es una pulsera con 4 botones.
+      Aquí lo probamos en el móvil o en el ordenador.</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="view-loading" class="view">
+      <p>Un momento.</p>
+    </section>
+
+    <section id="view-pair" class="view" hidden aria-labelledby="pair-title">
+      <h1 id="pair-title" tabindex="-1">Emparejar el mando</h1>
+      <p>Esto lo hace una persona adulta, una sola vez. Escribe el código de 6 cifras de la tarjeta
+        del alumno.</p>
+      <form id="pair-form" novalidate>
+        <label for="pair-code">Código de 6 cifras</label>
+        <input id="pair-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+          maxlength="6" pattern="[0-9]{6}" required aria-describedby="pair-error">
+        <p id="pair-error" class="field-error" role="alert" aria-atomic="true"></p>
+        <button type="submit" class="btn btn-primary">Emparejar</button>
+      </form>
+      <div class="sim-panel">
+        <p>Para probar el simulador, usa el <strong>código de prueba</strong>:
+          <strong id="demo-code" class="demo-code"></strong></p>
+        <button id="use-demo-code" type="button" class="btn btn-neutral">Usar el código de prueba</button>
+      </div>
+    </section>
+
+    <section id="view-device" class="view" hidden aria-labelledby="device-title">
+      <h1 id="device-title" tabindex="-1">Hola</h1>
+      <p id="connection" class="sim-note"></p>
+
+      <div id="device-buttons" class="device" role="group" aria-label="Mando"></div>
+
+      <div id="status" class="status" role="status"></div>
+      <!-- Aviso para el lector al pedir ayuda: ha aparecido "Ya estoy bien" (no mueve el foco) -->
+      <p id="help-hint" class="visually-hidden" aria-live="polite"></p>
+
+      <div id="help-card" class="help-card" hidden>
+        <img id="help-adult-img" class="help-adult-img" alt="" width="96" height="96" hidden>
+        <p id="help-text" class="help-text" tabindex="-1"></p>
+        <p id="help-vibration" class="sim-note" hidden></p>
+        <button id="help-cancel" type="button" class="btn btn-neutral">
+          <img src="assets/pictogramas/bien-5397.png" alt="" width="48" height="48">
+          <span>Ya estoy bien</span>
+        </button>
+      </div>
+
+      <section class="feedback sim-panel" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Lo que nota el alumno al pulsar</h2>
+        <p id="feedback-empty">Pulsa un botón del mando.</p>
+        <!-- Una línea por dato ("Botón: Mal"): el lector la lee entera. Con <dl> se saltaba los valores -->
+        <ul id="feedback-list" class="feedback-list" hidden>
+          <li><span class="fb-name">Botón:</span> <span id="fb-label"></span></li>
+          <li><span class="fb-name">Color:</span> <span id="fb-swatch" class="swatch" aria-hidden="true"></span> <span id="fb-color"></span></li>
+          <li><span class="fb-name">Pictograma:</span> <img id="fb-picto" alt="" width="56" height="56"> <span id="fb-picto-text"></span></li>
+          <li><span class="fb-name">Relieve:</span> <span id="fb-tactile" class="tactile" aria-hidden="true"></span> <span id="fb-tactile-text"></span></li>
+          <li><span class="fb-name">Vibración:</span> <span id="fb-vibration" class="vibration" aria-hidden="true"></span> <span id="fb-vibration-text"></span></li>
+          <li><span class="fb-name">Envío:</span> <span id="fb-sent"></span></li>
+        </ul>
+      </section>
+
+      <details class="sim-controls sim-panel">
+        <summary>Controles del simulador</summary>
+        <div class="sim-controls-body">
+          <label class="check">
+            <input type="checkbox" id="outside">
+            <span>Estoy fuera del centro (el mando no tiene el wifi del centro y no funciona)</span>
+          </label>
+
+          <fieldset class="profile">
+            <legend>Perfil de accesibilidad del alumno</legend>
+            <p class="sim-note">En la realidad lo configura el tutor/a desde la web. Aquí lo puedes
+              cambiar para probar. Se guarda en este navegador.</p>
+            <fieldset class="profile-scale">
+              <legend>Tema</legend>
+              <label class="check"><input type="radio" name="theme" value="system"><span>Según el sistema</span></label>
+              <label class="check"><input type="radio" name="theme" value="light"><span>Claro</span></label>
+              <label class="check"><input type="radio" name="theme" value="dark"><span>Oscuro</span></label>
+            </fieldset>
+            <label class="check">
+              <input type="checkbox" id="pf-vibration">
+              <span>Vibración</span>
+            </label>
+            <fieldset class="profile-scale">
+              <legend>Tamaño de letra</legend>
+              <label class="check"><input type="radio" name="pf-scale" value="1"><span>Normal</span></label>
+              <label class="check"><input type="radio" name="pf-scale" value="1.5"><span>Grande (150 %)</span></label>
+              <label class="check"><input type="radio" name="pf-scale" value="2"><span>Muy grande (200 %)</span></label>
+            </fieldset>
+            <button id="pf-reset" type="button" class="btn btn-neutral">Volver al perfil del servidor</button>
+            <p id="pf-reset-status" class="sim-note" role="status"></p>
+          </fieldset>
+          <p id="queue-info"></p>
+          <p>Servidor: <code id="api-base"></code></p>
+          <button id="unpair" type="button" class="btn btn-neutral">Desemparejar el mando</button>
+          <p><a class="nav-link" href="zona.html">Ir al botón de zona (avisos anónimos de testigos)</a></p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="sim-footer">
+    <p>Autor pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org).
+      Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España).</p>
+    <p>Solo datos inventados.</p>
+  </footer>
+</body>
+</html>

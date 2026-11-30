@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+informes/
+resultados/
+sesiones/
+capturas/
+trazas/
+*.trace
+*.har
+*.webm
+*.png
+*.zip
+*.log
+playwright/.auth/

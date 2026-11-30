@@ -1,0 +1,13 @@
+{
+  "name": "mando-simulador",
+  "private": true,
+  "description": "Simulador web del mando (pulsera de 4 botones) del alumno",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev/server.js",
+    "test": "node --test"
+  }
+}

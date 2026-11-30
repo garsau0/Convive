@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 928" role="img" aria-labelledby="t d">
+<title id="t">Pruebas asociadas a causas raíz</title>
+<desc id="d">Las asociaciones se solapan y no deben sumarse.</desc>
+<rect width="800" height="928" fill="#ffffff"/>
+<text x="20" y="29" font-family="sans-serif" font-size="20" font-weight="bold" fill="#111111">Pruebas asociadas a causas raíz</text>
+<text x="20" y="73" font-family="sans-serif" font-size="15" fill="#111111">A11Y-001 · E0</text>
+<rect x="290" y="55" width="400" height="22" fill="#153c67"/>
+<text x="700" y="72" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">89</text>
+<text x="20" y="115" font-family="sans-serif" font-size="15" fill="#111111">A11Y-001 · E1</text>
+<rect x="290" y="97" width="400" height="22" fill="#153c67"/>
+<text x="700" y="114" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">89</text>
+<text x="20" y="157" font-family="sans-serif" font-size="15" fill="#111111">A11Y-001 · E2</text>
+<rect x="290" y="139" width="0" height="22" fill="#153c67"/>
+<text x="300" y="156" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="199" font-family="sans-serif" font-size="15" fill="#111111">A11Y-001 · E3</text>
+<rect x="290" y="181" width="0" height="22" fill="#153c67"/>
+<text x="300" y="198" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="241" font-family="sans-serif" font-size="15" fill="#111111">A11Y-002 · E0</text>
+<rect x="290" y="223" width="36" height="22" fill="#153c67"/>
+<text x="336" y="240" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">8</text>
+<text x="20" y="283" font-family="sans-serif" font-size="15" fill="#111111">A11Y-002 · E1</text>
+<rect x="290" y="265" width="0" height="22" fill="#153c67"/>
+<text x="300" y="282" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="325" font-family="sans-serif" font-size="15" fill="#111111">A11Y-002 · E2</text>
+<rect x="290" y="307" width="0" height="22" fill="#153c67"/>
+<text x="300" y="324" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="367" font-family="sans-serif" font-size="15" fill="#111111">A11Y-002 · E3</text>
+<rect x="290" y="349" width="0" height="22" fill="#153c67"/>
+<text x="300" y="366" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="409" font-family="sans-serif" font-size="15" fill="#111111">A11Y-003 · E0</text>
+<rect x="290" y="391" width="36" height="22" fill="#153c67"/>
+<text x="336" y="408" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">8</text>
+<text x="20" y="451" font-family="sans-serif" font-size="15" fill="#111111">A11Y-003 · E1</text>
+<rect x="290" y="433" width="36" height="22" fill="#153c67"/>
+<text x="336" y="450" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">8</text>
+<text x="20" y="493" font-family="sans-serif" font-size="15" fill="#111111">A11Y-003 · E2</text>
+<rect x="290" y="475" width="0" height="22" fill="#153c67"/>
+<text x="300" y="492" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="535" font-family="sans-serif" font-size="15" fill="#111111">A11Y-003 · E3</text>
+<rect x="290" y="517" width="0" height="22" fill="#153c67"/>
+<text x="300" y="534" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="577" font-family="sans-serif" font-size="15" fill="#111111">A11Y-004 · E0</text>
+<rect x="290" y="559" width="9" height="22" fill="#153c67"/>
+<text x="309" y="576" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">2</text>
+<text x="20" y="619" font-family="sans-serif" font-size="15" fill="#111111">A11Y-004 · E1</text>
+<rect x="290" y="601" width="9" height="22" fill="#153c67"/>
+<text x="309" y="618" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">2</text>
+<text x="20" y="661" font-family="sans-serif" font-size="15" fill="#111111">A11Y-004 · E2</text>
+<rect x="290" y="643" width="0" height="22" fill="#153c67"/>
+<text x="300" y="660" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="703" font-family="sans-serif" font-size="15" fill="#111111">A11Y-004 · E3</text>
+<rect x="290" y="685" width="0" height="22" fill="#153c67"/>
+<text x="300" y="702" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+<text x="20" y="745" font-family="sans-serif" font-size="15" fill="#111111">TEST-001 · E0</text>
+<rect x="290" y="727" width="36" height="22" fill="#153c67"/>
+<text x="336" y="744" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">8</text>
+<text x="20" y="787" font-family="sans-serif" font-size="15" fill="#111111">TEST-001 · E1</text>
+<rect x="290" y="769" width="36" height="22" fill="#153c67"/>
+<text x="336" y="786" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">8</text>
+<text x="20" y="829" font-family="sans-serif" font-size="15" fill="#111111">TEST-001 · E2</text>
+<rect x="290" y="811" width="36" height="22" fill="#153c67"/>
+<text x="336" y="828" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">8</text>
+<text x="20" y="871" font-family="sans-serif" font-size="15" fill="#111111">TEST-001 · E3</text>
+<rect x="290" y="853" width="0" height="22" fill="#153c67"/>
+<text x="300" y="870" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">0</text>
+</svg>

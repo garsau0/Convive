@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ateeducacion/moodle-playground/main/assets/blueprints/blueprint-schema.json",
+  "preferredVersions": {
+    "php": "8.3",
+    "moodle": "4.5"
+  },
+  "constants": {
+    "PASS": "Demo-1234!"
+  },
+  "steps": [
+    {
+      "step": "setConfigs",
+      "values": {
+        "enablewebservices": 1,
+        "webserviceprotocols": "rest",
+        "enablemobilewebservice": 1
+      }
+    },
+    {
+      "step": "createCategory",
+      "name": "IES de demo (datos inventados)",
+      "idnumber": "ies-demo"
+    },
+    {
+      "step": "createCourse",
+      "fullname": "1º ESO B · Tutoría",
+      "shortname": "1ESOB-TUT",
+      "category": "ies-demo"
+    },
+    {
+      "step": "createCourse",
+      "fullname": "1º ESO B · Matemáticas",
+      "shortname": "1ESOB-MAT",
+      "category": "ies-demo"
+    },
+    {
+      "step": "createUsers",
+      "users": [
+        { "username": "lucas.ferrer", "password": "{{PASS}}", "email": "lucas.ferrer@example.test", "firstname": "Lucas", "lastname": "Ferrer" },
+        { "username": "sara.navarro", "password": "{{PASS}}", "email": "sara.navarro@example.test", "firstname": "Sara", "lastname": "Navarro" },
+        { "username": "hugo.pastor", "password": "{{PASS}}", "email": "hugo.pastor@example.test", "firstname": "Hugo", "lastname": "Pastor" },
+        { "username": "lucia.soler", "password": "{{PASS}}", "email": "lucia.soler@example.test", "firstname": "Lucía", "lastname": "Soler" },
+        { "username": "marc.vidal", "password": "{{PASS}}", "email": "marc.vidal@example.test", "firstname": "Marc", "lastname": "Vidal" },
+        { "username": "aitana.mora", "password": "{{PASS}}", "email": "aitana.mora@example.test", "firstname": "Aitana", "lastname": "Mora" },
+        { "username": "pau.gil", "password": "{{PASS}}", "email": "pau.gil@example.test", "firstname": "Pau", "lastname": "Gil" },
+        { "username": "noa.ruiz", "password": "{{PASS}}", "email": "noa.ruiz@example.test", "firstname": "Noa", "lastname": "Ruiz" },
+        { "username": "iker.sanz", "password": "{{PASS}}", "email": "iker.sanz@example.test", "firstname": "Iker", "lastname": "Sanz" },
+        { "username": "carla.ibanez", "password": "{{PASS}}", "email": "carla.ibanez@example.test", "firstname": "Carla", "lastname": "Ibáñez" },
+        { "username": "ana.llorens", "password": "{{PASS}}", "email": "ana.llorens@example.test", "firstname": "Ana", "lastname": "Llorens" },
+        { "username": "pedro.climent", "password": "{{PASS}}", "email": "pedro.climent@example.test", "firstname": "Pedro", "lastname": "Climent" },
+        { "username": "marta.gisbert", "password": "{{PASS}}", "email": "marta.gisbert@example.test", "firstname": "Marta", "lastname": "Gisbert" },
+        { "username": "javier.molina", "password": "{{PASS}}", "email": "javier.molina@example.test", "firstname": "Javier", "lastname": "Molina" },
+        { "username": "integracion", "password": "{{PASS}}", "email": "integracion@example.test", "firstname": "Usuario de", "lastname": "integración" }
+      ]
+    },
+    { "step": "enrolUser", "username": "lucas.ferrer", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "sara.navarro", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "hugo.pastor", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "lucia.soler", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "marc.vidal", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "aitana.mora", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "pau.gil", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "noa.ruiz", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "iker.sanz", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "carla.ibanez", "course": "1ESOB-TUT", "role": "student" },
+    { "step": "enrolUser", "username": "lucas.ferrer", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "sara.navarro", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "hugo.pastor", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "lucia.soler", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "marc.vidal", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "aitana.mora", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "pau.gil", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "noa.ruiz", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "iker.sanz", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "carla.ibanez", "course": "1ESOB-MAT", "role": "student" },
+    { "step": "enrolUser", "username": "ana.llorens", "course": "1ESOB-TUT", "role": "editingteacher" },
+    { "step": "enrolUser", "username": "ana.llorens", "course": "1ESOB-MAT", "role": "editingteacher" },
+    { "step": "enrolUser", "username": "pedro.climent", "course": "1ESOB-TUT", "role": "teacher" },
+    { "step": "enrolUser", "username": "marta.gisbert", "course": "1ESOB-TUT", "role": "teacher" },
+    { "step": "enrolUser", "username": "javier.molina", "course": "1ESOB-MAT", "role": "editingteacher" },
+    { "step": "enrolUser", "username": "integracion", "course": "1ESOB-TUT", "role": "teacher" },
+    { "step": "enrolUser", "username": "integracion", "course": "1ESOB-MAT", "role": "teacher" }
+  ]
+}

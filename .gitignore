@@ -1,0 +1,52 @@
+# --- Secretos: nunca al repo ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+key.properties
+google-services.json
+GoogleService-Info.plist
+
+# --- Datos reales: prohibidos. Solo datos inventados en seeders/fixtures ---
+datos-reales/
+*.csv.real
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.iml
+
+# --- Claude Code: ajustes personales (las skills del proyecto sí se suben) ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Notas personales fuera del repo ---
+PLANIFICACION-INICIAL.md
+
+# --- Backend (Laravel) ---
+backend/vendor/
+backend/node_modules/
+backend/public/build/
+backend/public/hot
+backend/public/storage
+backend/storage/*.key
+backend/storage/pail
+backend/.phpunit.cache
+backend/.phpunit.result.cache
+backend/database/*.sqlite
+backend/npm-debug.log
+backend/yarn-error.log
+
+# --- Pitch: vídeos pesados fuera del repo (subirlos a Drive y enlazar) ---
+*.mp4
+*.mov
+
+/.opencode/

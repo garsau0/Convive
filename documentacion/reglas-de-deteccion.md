@@ -1,0 +1,26 @@
+# Reglas de detección
+
+Fuentes: [servicio de evaluación](../backend/app/Services/RiskSignals/RiskSignalsService.php) y [umbrales predeterminados](../backend/config/risk.php). Los parámetros son provisionales y no están validados como instrumento diagnóstico. Se evalúan para alumnos previamente filtrados por autorización al cargar alumnado y ficha. La zona horaria predeterminada es `Europe/Madrid`. Los días recientes incluyen el día de evaluación hasta la hora actual, salvo las ventanas laborables anteriores de R1 y R5.
+
+| Regla | Datos, ventana y condición de activación | Cobertura y límites |
+|---|---|---|
+| R1 · malestar tras recreo | Últimos 5 días laborables anteriores: al menos 3 días distintos con `sad`, `bad`, `angry` o `scared` y momento `after_break`. | Requiere registros en al menos 3 días distintos. Los límites son lunes-viernes; la comparación incluye el intervalo entre extremos y no descuenta festivos. |
+| R2 · cambio emocional | 14 días recientes frente a 28 anteriores; aumento de proporción negativa de al menos 0,25. | Al menos 5 registros recientes y 8 de referencia; cuenta registros, no días. |
+| R3 · ayudas repetidas | Al menos 2 peticiones no canceladas en 7 días. | Cada fila cuenta una vez; no hay clave fiable de duplicado. |
+| R4 · incidencias | Al menos 2 incidencias vinculadas explícitamente al alumno por `occurred_at` en 14 días. | No cuenta avisos de testigos no convertidos; no prueba acoso. |
+| R5 · ausencia de registros | Considera 4 días laborables previos, dispositivo, horario y al menos 10 registros históricos. | Sin dispositivo: no aplicable. Incluso con requisitos, devuelve datos insuficientes: no hay calendario ni cobertura fiables. `absence_threshold` está configurado pero no activa la regla. |
+| R6 · no lo sé | Al menos 3 registros `dont_know` en el mismo momento en 14 días. | No interpreta el motivo; cuenta registros. |
+| R7 · interrupción LMS | 7 días recientes frente a 28 anteriores. Cero días con acceso reciente, al menos 5 instantáneas recientes y uso previo equivalente a 4 días por semana. | Línea base: al menos 5 días con acceso y 5 instantáneas. Si no hay instantáneas recientes o base suficiente, datos insuficientes. Solo contexto académico. |
+| R8 · entregas o notas LMS | 14 días frente a 28 anteriores: `1 − Δ entregadas / Δ vencidas` es al menos 0,30 (si `Δ vencidas > 0`) o la media de notas cae al menos 10 puntos. | Disponibilidad: incremento de tareas vencidas al menos 3 o al menos 3 notas en cada periodo. Cada delta resta el último acumulado de la línea base al último del periodo reciente. No se consultan tareas individuales. |
+
+En R8 el cálculo de activación por entregas comprueba incremento positivo, mientras que la disponibilidad exige al menos 3, salvo que haya comparación de notas: ambas condiciones deben leerse juntas. En R7 se cuenta el último registro por día; sin cinco instantáneas recientes puede haber estado inactivo aunque falte evidencia suficiente para afirmar interrupción.
+
+## Combinación
+
+Cada resultado tiene `active`, `inactive`, `insufficient` o `not_applicable`, explicación, ventana, recuentos, identificadores de evidencia y cobertura. R7 y R8 son académicas; las demás no. Con tres o más reglas activas y al menos una no académica, nivel `priority`; con alguna no académica pero menos de tres totales, `watch`; sin ninguna no académica, `none`, incluso si hay reglas académicas activas. La cobertura es adecuada solo si todas las aplicables están disponibles; ninguna disponible significa insuficiente, y el resto parcial. Por R5, la cobertura puede seguir siendo parcial. `none` con cobertura parcial no significa ausencia de malestar.
+
+Ejemplo sintético: R3 y R4 activas implican `watch`; añadir R7 activa implica `priority`. Dos académicas sin ninguna no académica dejan `none`. El resultado incluye explicación general y razones individuales. En el listado, «Motivo principal» muestra la razón de la primera regla activa en el orden R1 a R8, no una clasificación de gravedad; añade un recuento de las demás. Si no hay reglas activas muestra falta de datos o ausencia de motivo según la cobertura. La ficha presenta los motivos activos. `RiskSignalsResult` no contiene un campo específico de motivo principal. Fuentes: [listado](../backend/resources/views/livewire/students/index.blade.php) y [ficha](../backend/resources/views/livewire/students/show.blade.php).
+
+La asistencia y la conducta aportan contexto consultable y quedan fuera de estas reglas, al igual que los avisos de zona y los relatos de testigo sin una incidencia guardada y vinculada. El [seeder](../backend/database/seeders/DemoSeeder.php) incluye series sintéticas de emociones, solicitudes, incidencias y actividad LMS para explorar coincidencias. No mide sensibilidad ni precisión.
+
+**Cómo interpretar errores posibles.** Cambios por enfermedad, tareas no sincronizadas, conflictos sin acoso o varios registros sobre el mismo episodio pueden generar falsos positivos. Falta de conectividad, ausencia de un dispositivo utilizable, reticencia a avisar o incidencias sin vínculo pueden dejar señales fuera y generar falsos negativos. La coincidencia invita a revisar contexto y hablar con las personas implicadas. La decisión y la intervención corresponden al centro.

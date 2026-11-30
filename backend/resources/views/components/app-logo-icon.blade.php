@@ -1,0 +1,1 @@
+<x-convive-symbol {{ $attributes }} />

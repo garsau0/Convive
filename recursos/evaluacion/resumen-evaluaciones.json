@@ -1,0 +1,199 @@
+{
+  "evaluaciones": [
+    {
+      "evaluacion": "E0",
+      "instrumento": "R0",
+      "fecha_json": "2026-11-29T21:44:17.823Z",
+      "descubiertas": 352,
+      "ejecutadas": 352,
+      "superadas": 249,
+      "fallidas": 103,
+      "omitidas": 0,
+      "porcentaje": 70.74,
+      "duracion_json_segundos": 512.557
+    },
+    {
+      "evaluacion": "E1",
+      "instrumento": "R0",
+      "fecha_json": "2026-11-29T22:57:22.887Z",
+      "descubiertas": 352,
+      "ejecutadas": 352,
+      "superadas": 249,
+      "fallidas": 103,
+      "omitidas": 0,
+      "porcentaje": 70.74,
+      "duracion_json_segundos": 503.608
+    },
+    {
+      "evaluacion": "E2",
+      "instrumento": "R0",
+      "fecha_json": "2026-11-29T23:30:26.097Z",
+      "descubiertas": 352,
+      "ejecutadas": 352,
+      "superadas": 344,
+      "fallidas": 8,
+      "omitidas": 0,
+      "porcentaje": 97.73,
+      "duracion_json_segundos": 386.139
+    },
+    {
+      "evaluacion": "E3",
+      "instrumento": "R1",
+      "fecha_json": "2026-11-29T23:50:41.102Z",
+      "descubiertas": 352,
+      "ejecutadas": 352,
+      "superadas": 352,
+      "fallidas": 0,
+      "omitidas": 0,
+      "porcentaje": 100.0,
+      "duracion_json_segundos": 380.912
+    }
+  ],
+  "transiciones": {
+    "passed → passed": 344,
+    "failed → passed": 8
+  },
+  "configuracion": {
+    "node": "v26.13.1",
+    "npm": "12.2.3",
+    "playwright": "1.65.1",
+    "axe_core": "4.14.1",
+    "navegador_e1_e2_e3": "Chromium headless shell 159.0.8154.6",
+    "workers": 1,
+    "reintentos": 0,
+    "timeout_ms": 45000,
+    "version_chromium_e0": "no acreditada"
+  },
+  "causas": [
+    {
+      "id": "A11Y-001",
+      "problema": "Identidad: nombre accesible no incluye texto visible",
+      "e0": 89,
+      "e1": 89,
+      "e2": 0,
+      "e3": 0,
+      "estado": "NO REPRODUCIDA EN E3"
+    },
+    {
+      "id": "A11Y-002",
+      "problema": "Paginación: aria-label prohibido en span",
+      "e0": 8,
+      "e1": 0,
+      "e2": 0,
+      "e3": 0,
+      "estado": "NO REPRODUCIDA EN E3"
+    },
+    {
+      "id": "A11Y-003",
+      "problema": "Contraste en navegación de ajustes",
+      "e0": 8,
+      "e1": 8,
+      "e2": 0,
+      "e3": 0,
+      "estado": "NO REPRODUCIDA EN E3"
+    },
+    {
+      "id": "A11Y-004",
+      "problema": "Desbordamiento global del acceso a 320 px",
+      "e0": 2,
+      "e1": 2,
+      "e2": 0,
+      "e3": 0,
+      "estado": "NO REPRODUCIDA EN E3"
+    },
+    {
+      "id": "TEST-001",
+      "problema": "Selector ambiguo Grupo en Aules",
+      "e0": 8,
+      "e1": 8,
+      "e2": 8,
+      "e3": 0,
+      "estado": "CORRECCIÓN DEL INSTRUMENTO VALIDADA"
+    }
+  ],
+  "acceso_320": [
+    {
+      "evaluacion": "E0",
+      "tema": "claro",
+      "viewport": 320,
+      "documento": 372,
+      "diferencia": 52
+    },
+    {
+      "evaluacion": "E0",
+      "tema": "oscuro",
+      "viewport": 320,
+      "documento": 372,
+      "diferencia": 52
+    },
+    {
+      "evaluacion": "E1",
+      "tema": "claro",
+      "viewport": 320,
+      "documento": 372,
+      "diferencia": 52
+    },
+    {
+      "evaluacion": "E1",
+      "tema": "oscuro",
+      "viewport": 320,
+      "documento": 372,
+      "diferencia": 52
+    },
+    {
+      "evaluacion": "E2",
+      "tema": "claro",
+      "viewport": 320,
+      "documento": 320,
+      "diferencia": 0
+    },
+    {
+      "evaluacion": "E2",
+      "tema": "oscuro",
+      "viewport": 320,
+      "documento": 320,
+      "diferencia": 0
+    },
+    {
+      "evaluacion": "E3",
+      "tema": "claro",
+      "viewport": 320,
+      "documento": 320,
+      "diferencia": 0
+    },
+    {
+      "evaluacion": "E3",
+      "tema": "oscuro",
+      "viewport": 320,
+      "documento": 320,
+      "diferencia": 0
+    }
+  ],
+  "limitaciones": [
+    "R0→R1 cambia implementación de ocho pruebas.",
+    "No se acredita el binario Chromium de E0.",
+    "Incomplete no es infracción confirmada.",
+    "No se acredita identidad de todo el producto o datos históricos.",
+    "Pruebas automatizadas no demuestran conformidad global WCAG."
+  ],
+  "violations_producto": [
+    113,
+    105,
+    0,
+    0
+  ],
+  "incomplete": {
+    "color-contrast": [
+      132,
+      192,
+      194,
+      194
+    ],
+    "aria-prohibited-attr": [
+      25,
+      33,
+      0,
+      0
+    ]
+  }
+}

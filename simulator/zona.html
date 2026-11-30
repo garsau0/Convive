@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+  <!-- Tema claro u oscuro según el sistema; así el navegador no oscurece la página por su cuenta -->
+  <meta name="color-scheme" content="light dark">
+  <!-- Tema guardado ("Claro" u "Oscuro"), antes de pintar: sin parpadeo al cargar -->
+  <script>
+    try { var t = localStorage.getItem('mando.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <meta name="robots" content="noindex">
+  <meta name="convive-zone-mode" content="real">
+  <title>Botón de zona</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/zone.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="sim-header">
+    <p><strong class="sim-badge">Simulación</strong> En la vida real, esto es un botón fijo en la
+      pared de una zona del centro. Es una alarma silenciosa: avisa al profesorado y no suena nada.</p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 id="zone-title" tabindex="-1">Botón de zona</h1>
+    <p id="zone-connection" class="sim-note"></p>
+    <div class="zone-picker">
+      <label for="zone-select" class="field-label">Zona donde está el botón</label>
+      <select id="zone-select" class="field-select" disabled></select>
+    </div>
+
+    <div class="zone-device">
+      <button id="zone-button" type="button" class="zone-btn" aria-describedby="zone-hint" aria-disabled="true">
+        <span class="pict"><img src="assets/pictogramas/ayuda-19524.png" alt="" width="64" height="64"></span>
+        <span class="zone-btn-label">Avisar</span>
+        <span id="zone-tactile" class="tactile" aria-hidden="true"></span>
+      </button>
+      <p id="zone-hint" class="zone-hint">Si ves que molestan a alguien</p>
+
+      <div class="zone-light-row">
+        <span id="zone-light" class="zone-light" aria-hidden="true"></span>
+        <p id="zone-status" class="status" role="status" aria-atomic="true"></p>
+      </div>
+    </div>
+
+    <section class="sim-panel" aria-labelledby="teacher-title">
+      <h2 id="teacher-title">Último aviso de este botón</h2>
+      <p id="teacher-view">Este botón aún no ha enviado avisos.</p>
+      <ul class="feedback-list">
+        <li><span class="fb-name">Vibración:</span> <span id="zone-vibration" class="vibration" aria-hidden="true"></span> <span id="zone-vibration-text"></span></li>
+        <li><span class="fb-name">Envío:</span> <span id="zone-sent">Sin pulsar todavía.</span></li>
+      </ul>
+    </section>
+
+    <details class="sim-controls sim-panel">
+      <summary>Controles del simulador</summary>
+      <div class="sim-controls-body">
+        <label class="check">
+          <input type="checkbox" id="zone-offline" disabled>
+          <span>Sin conexión (el botón no llega al servidor)</span>
+        </label>
+        <fieldset class="profile-scale">
+          <legend>Tema</legend>
+          <label class="check"><input type="radio" name="theme" value="system"><span>Según el sistema</span></label>
+          <label class="check"><input type="radio" name="theme" value="light"><span>Claro</span></label>
+          <label class="check"><input type="radio" name="theme" value="dark"><span>Oscuro</span></label>
+        </fieldset>
+        <p>Servidor: <code id="zone-api-base"></code></p>
+        <p><a class="nav-link" href="index.html">Ir al simulador de la pulsera del alumno</a></p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="sim-footer">
+    <p>Autor pictogramas: Sergio Palao. Origen: ARASAAC (arasaac.org).
+      Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España).</p>
+    <p>Solo datos inventados.</p>
+  </footer>
+</body>
+</html>
