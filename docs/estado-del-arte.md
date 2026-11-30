@@ -4,7 +4,7 @@ Estas referencias motivaron el diseño. No son una evaluación de Convive ni una
 
 - La [nota de Autismo España sobre acoso escolar y alumnado con autismo](https://autismo.org.es/wp-content/uploads/2022/11/20221103_NdP_DiaInternacionalContraElAcosoEscolar.pdf) ayuda a situar las dificultades para identificar y comunicar el acoso.
 - El [reto Educación del hackathon de Alicante 2026](https://hackathonaccesibilidad.es/navilens/retoeducacion) fue el punto de partida para explorar cómo facilitar la comunicación del alumnado y apoyar la prevención y la coordinación en el centro.
-- El trabajo previo exploró códigos accesibles en zonas, acompañamiento entre iguales y apoyos visuales para entrevistas. El código de esta entrega acredita una ficha web de zona, un botón fijo simulado y un formulario público de testigo; no acredita señalización instalada, mediación automatizada ni conexión con protocolos de la administración.
+- El trabajo previo exploró códigos accesibles en zonas, acompañamiento entre iguales y apoyos visuales para entrevistas. La entrega incluye una ficha web de zona, un botón fijo simulado, un formulario público de testigo y [dos códigos NaviLens imprimibles](../recursos/navilens/README.md) como accesos directos a la demo. No se acredita señalización instalada, mediación automatizada ni conexión con protocolos de la administración.
 
 ## Del reto al prototipo
 

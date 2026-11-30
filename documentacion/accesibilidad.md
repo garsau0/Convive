@@ -6,6 +6,8 @@ Convive aspira a una comunicación comprensible y a interfaces utilizables con t
 
 El [mando simulado](simulador.md) muestra cuatro opciones estables. La solicitud inicial no exige hablar ni escribir; los pictogramas complementan el texto. Una persona que necesita más apoyos puede requerir una vía distinta. La prueba web solo representa relieves y luz. El botón fijo de zona y el formulario de testigo son canales con otra finalidad; no sustituyen la atención personal.
 
+Los [códigos QR accesibles NaviLens](../recursos/navilens/README.md) trasladan el acceso a la plataforma al entorno físico. Se propone colocarlos en puntos reconocibles del centro educativo, como aulas, pasillos, entradas, patios y zonas comunes. Con NaviLens GO o un lector QR compatible, una persona puede abrir desde su móvil el formulario de comunicación anónima de testigos o el simulador de la pulsera. Reducir los pasos de navegación y la necesidad de recordar direcciones es el objetivo de accesibilidad cognitiva de este acceso. Los códigos deben acompañarse de texto claro que explique su finalidad y de una alternativa al escaneo. Los materiales están generados para la demo; queda pendiente evaluar su colocación y uso con personas usuarias.
+
 El dictado opcional tiene alternativa escrita, mensajes de preparación, grabación, transcripción y error. El componente intenta conservar el foco y la selección al añadir texto. La exactitud del reconocimiento y la gestión de espera requieren revisión manual.
 
 ## Acceso digital para alumnado y profesionales

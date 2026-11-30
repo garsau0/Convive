@@ -8,6 +8,15 @@ Prepara la [instalación local](INSTALACION.md) y abre dos ventanas: Convive en 
 
 Los seeders pueden dejar ya un aviso de Lucas **en camino**. En una instalación dedicada, entra primero como coordinación y, si aparece ese aviso, ciérralo con una nota sintética. Así podrás mostrar una solicitud nueva y la acción **Voy yo**. Si lo conservas abierto, la pulsación reutiliza ese aviso; no esperes una segunda tarjeta. Los fixtures dependen de la fecha de carga y varios módulos muestran periodos recientes.
 
+## Recorrido móvil con NaviLens
+
+Presenta los códigos en una hoja o en otra pantalla, como ejemplo de cómo se podrían colocar en aulas, pasillos, entradas, patios y zonas comunes. Desde un móvil con **NaviLens GO** o un **lector QR compatible**:
+
+1. Escanea el [código de comunicación anónima de testigos (PDF)](recursos/navilens/aviso-anonimo.pdf). Muestra cómo se llega al formulario sin teclear la dirección ni buscarlo en un menú. Si realizas un envío de demostración, usa un relato sintético.
+2. Escanea el [código del simulador de la pulsera (PDF)](recursos/navilens/simulador-pulsera.pdf). Abrirlo no empareja el dispositivo: completa el [emparejamiento de demostración](INSTALACION.md#3-abrir-y-comprobar) en ese navegador si aún no está vinculado. Después puedes mostrar **Bien**, **Regular**, **Mal** y **Necesito ayuda**.
+
+Los enlaces intermediarios apuntan al **entorno de demostración actual**, no a tu instalación local. Si vas a mostrar la recepción en **Avisos** o **Testigos**, usa el panel del mismo entorno al que llegaste desde el código. Si la demo no está disponible o el dispositivo no puede leer los códigos, usa las direcciones directas de la instalación local: `http://localhost:8000/testigo` y `http://localhost:5174/mando/` desde el equipo que la ejecuta. Consulta las [indicaciones de impresión y colocación](recursos/navilens/README.md).
+
 ## Recorrido rápido · 3–5 minutos
 
 | Paso | Acción | Qué debería mostrar el flujo |

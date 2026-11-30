@@ -13,7 +13,8 @@
 | Riesgo potencial | Interrupciones de red, entrega retrasada, exposición de tokens locales, errores de transcripción o de interpretación. |
 | Fuera del flujo operativo de esta copia | No se ha localizado un conector activo de Aules/Moodle ni un generador de resúmenes; las vistas consumen datos sembrados y la IA interpreta relatos concretos. |
 | Modo de demostración | El pulsador público está habilitado por defecto y permite generar avisos sin identificar al emisor. El limitador no autentica. El modo se limita a una demo controlada con datos sintéticos. |
-| Experimental | Moodle es independiente y la vista `/z/{code}` es un prototipo web de NaviLens, sin validación de etiquetas instaladas o lectores. |
+| Experimental | Moodle es independiente. La vista `/z/{code}` es un prototipo de ficha web de zona, separado de los códigos QR imprimibles. |
+| NaviLens: recurso de demostración | Los [dos códigos generados](../recursos/navilens/README.md) usan enlaces intermediarios de la demo; para otro centro o servidor deben comprobarse o adaptarse sus destinos. No se acredita instalación física, alcance, distancia de lectura, reconocimiento ni validación con personas usuarias. |
 | Antes de exponer la aplicación | Restringir el registro público, revisar el alcance docente de Avisos y la protección contra abuso del formulario público, y separar secretos de zona y códigos de demo de cualquier integración real. |
 | Pendiente de validación en centros reales | No hay evidencia de implantación o impacto educativo en centros reales. Requiere revisión humana, evaluación con personas usuarias, protección jurídica y comprobaciones de privacidad, seguridad y operación. |
 
