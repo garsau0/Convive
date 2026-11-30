@@ -10,7 +10,7 @@ Convive aplica la accesibilidad universal a la convivencia escolar: explora cóm
 
 La demostración conecta una pulsera **simulada en el navegador** con una web para el profesorado y coordinación. Una pulsación puede comunicar malestar o pedir ayuda; el equipo educativo recibe el aviso, interviene y puede consultar otros registros para valorar un seguimiento. También hay canales distintos para avisar sobre una zona o contar lo observado como testigo. La solución incorpora dos [códigos QR accesibles NaviLens](#acceso-desde-el-entorno-físico-mediante-navilens) que permiten abrir desde un móvil el formulario de testigos o el simulador de la pulsera. La demostración utiliza datos sintéticos.
 
-[Demostración guiada](DEMOSTRACION.md) · [Instalación desde los archivos distribuidos](INSTALACION.md) · [Documentación](documentacion/indice.md) · [Repositorio público previsto](https://github.com/garsau0/Convive)
+[Demostración guiada](DEMOSTRACION.md) · [Instalación desde los archivos distribuidos](INSTALACION.md) · [Documentación](documentacion/indice.md) · [Equipo y créditos](#equipo-y-créditos) · [Repositorio público previsto](https://github.com/garsau0/Convive)
 
 ## El problema: una señal se puede perder antes de que alguien la entienda
 
@@ -110,11 +110,22 @@ El MVP necesita conexión para enviar ayuda y no sustituye los protocolos del ce
 
 La copia incluye archivos de bloqueo y plantillas de configuración. Las dependencias instaladas, la configuración privada y los informes originales de pruebas se generan o gestionan por separado.
 
+## Equipo y créditos
+
+Convive se desarrolló en el marco del **I Hackathon de Tecnologías Accesibles e Inclusivas — Alicante 2026**. El equipo estuvo integrado por:
+
+- Nicolás Mazzilli Bruno
+- Santiago Ramírez López
+- Gonzalo Mosqueda Herrera
+- Daniel García Saugar
+- Eric Ramos Pastor
+
 ## Créditos y licencias
 
 - **Pictogramas:** Sergio Palao; procedencia [ARASAAC](https://arasaac.org/); titular Gobierno de Aragón (España); licencia **CC BY-NC-SA**. El simulador incluye pictogramas locales y los datos de demostración también contienen referencias a pictogramas remotos.
 - **Atkinson Hyperlegible:** Copyright 2020 Braille Institute of America, Inc. Los textos de la SIL Open Font License se conservan [en el backend](backend/public/fonts/OFL-Atkinson-Hyperlegible.txt) y [en el simulador](simulator/assets/fonts/OFL.txt).
 - **Identidad gráfica:** [Heart Handshake de Lucide](https://lucide.dev/icons/heart-handshake), con su [aviso de licencia ISC](recursos/LUCIDE-LICENSE.txt).
+- **Códigos QR accesibles:** generados mediante NaviLens. Los PDF originales se conservan en [los recursos imprimibles de Convive](recursos/navilens/README.md).
 - **Dependencias:** los manifiestos y archivos de bloqueo identifican las bibliotecas, sujetas a sus propias licencias. Los pesos de Whisper se descargan durante el uso y no se incluyen.
 
 La copia no incluye una licencia global de Convive. El campo MIT del manifiesto `backend/composer.json` procede de la plantilla Laravel y no establece una licencia para el conjunto.
